@@ -1,182 +1,148 @@
-# CryptoFlow - Full-Stack Blockchain Application
+<div align="center">
 
-A comprehensive blockchain application built with React, Node.js, Express, and Solidity smart contracts on Ethereum.
+# ⛓️ CryptoFlow Notify
 
-## 🚀 Features
+### Full-Stack Blockchain Notification System
 
-- **Wallet Integration**: Connect with MetaMask, switch networks, view balances
-- **Smart Contract Interaction**: Mint tokens, transfer tokens, view transaction history
-- **Dashboard**: Real-time blockchain data, wallet activity, token metrics
-- **Security**: Address validation, rate limiting, transaction confirmations
-- **Responsive Design**: Modern UI with Tailwind CSS, mobile-friendly
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org)
+[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
+[![Solidity](https://img.shields.io/badge/Solidity-0.8+-363636?style=for-the-badge&logo=solidity&logoColor=white)](https://soliditylang.org)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+
+<p align="center">
+  <strong>Real-time blockchain alerts for transactions, minting, transfers & governance</strong><br/>
+  Built with React, Node.js, Express, and Solidity smart contracts on Ethereum.
+</p>
+
+---
+
+</div>
+
+## 🎯 Overview
+
+CryptoFlow is a comprehensive blockchain notification system that keeps users informed about their wallet activities in real-time. Whether it's token transfers, minting events, or governance proposals, never miss an important blockchain event.
+
+## ✨ Features
+
+| Feature | Description |
+|---------|-------------|
+| 🦊 **MetaMask Integration** | Connect wallet, switch networks, view balances |
+| 💰 **Smart Contract Interaction** | Mint tokens, transfer tokens, view history |
+| 📊 **Real-time Dashboard** | Live blockchain data, wallet activity, metrics |
+| 🔔 **Push Notifications** | Instant alerts via Socket.io |
+| 🛡️ **Security** | Address validation, rate limiting, confirmations |
+| 📱 **Responsive Design** | Modern UI with Tailwind CSS |
 
 ## 🛠️ Tech Stack
 
+<div align="center">
+
 ### Frontend
-- React 18 with TypeScript
-- Tailwind CSS for styling
-- React Router for navigation
-- MetaMask integration
-- Ethers.js for blockchain interaction
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
+![Ethers.js](https://img.shields.io/badge/Ethers.js-3C3C3D?style=flat-square&logo=ethereum&logoColor=white)
 
 ### Backend
-- Node.js with Express
-- Web3/Ethers.js for Ethereum connection
-- Rate limiting and security middleware
-- RESTful API design
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
+![Socket.io](https://img.shields.io/badge/Socket.io-010101?style=flat-square&logo=socket.io&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
 
-### Smart Contracts
-- Solidity 0.8.19
-- OpenZeppelin contracts
-- ERC-20 token standard
-- Hardhat for development and testing
+### Blockchain
+![Solidity](https://img.shields.io/badge/Solidity-363636?style=flat-square&logo=solidity&logoColor=white)
+![Hardhat](https://img.shields.io/badge/Hardhat-FFF100?style=flat-square&logo=hardhat&logoColor=black)
+![Ethereum](https://img.shields.io/badge/Ethereum-3C3C3D?style=flat-square&logo=ethereum&logoColor=white)
 
-## 📦 Installation & Setup
+</div>
+
+## 🚀 Quick Start
 
 ### Prerequisites
 - Node.js 18+
 - MetaMask browser extension
-- Ethereum testnet ETH (for testing)
+- MongoDB (local or Atlas)
 
-### 1. Clone and Install Dependencies
+### Installation
 
 ```bash
-# Install frontend dependencies
-npm install
+# Clone the repository
+git clone https://github.com/Ranchiro/CryptoFlow-Notify.git
+cd CryptoFlow-Notify
 
 # Install backend dependencies
 cd backend
 npm install
 
-# Install Hardhat dependencies (for smart contracts)
-cd ..
-npm install --save-dev hardhat @nomicfoundation/hardhat-toolbox
+# Install frontend dependencies
+cd ../src
+npm install
 ```
 
-### 2. Environment Setup
+### Configuration
 
 ```bash
-# Copy environment file
+# Copy environment example
 cp .env.example .env
 
-# Edit .env with your configuration:
-# - Add your Ethereum RPC URLs (Alchemy/Infura)
-# - Add your private key for contract deployment
-# - Add Etherscan API key for verification
+# Edit with your configuration
+# - MONGODB_URI
+# - INFURA_API_KEY
+# - CONTRACT_ADDRESS
 ```
 
-### 3. Smart Contract Deployment
+### Running the App
 
 ```bash
-# Compile contracts
-npx hardhat compile
-
-# Deploy to testnet (Goerli/Sepolia)
-npx hardhat run scripts/deploy.js --network goerli
-
-# Run tests
-npx hardhat test
-
-# Update CONTRACT_ADDRESS in .env with deployed address
-```
-
-### 4. Start Development Servers
-
-```bash
-# Start frontend (in root directory)
-npm run dev
-
-# Start backend (in new terminal)
+# Start backend server
 cd backend
+npm start
+
+# Start frontend (new terminal)
+cd src
 npm run dev
 ```
 
-## 🧪 Testing
+## 📁 Project Structure
 
-### Smart Contract Tests
-```bash
-npx hardhat test
-npx hardhat coverage
+```
+CryptoFlow-Notify/
+├── backend/           # Express.js API server
+├── contracts/         # Solidity smart contracts
+├── scripts/           # Deployment scripts
+├── src/               # React frontend
+├── test/              # Contract tests
+├── .env.example       # Environment template
+└── README.md
 ```
 
-### API Tests
-```bash
-cd backend
-npm test
-```
+## 📸 Screenshots
 
-## 🚀 Deployment
+<div align="center">
 
-### Frontend (Netlify/Vercel)
-```bash
-npm run build
-# Deploy dist/ folder to Netlify or Vercel
-```
+| Dashboard | Notifications | Wallet |
+|:---------:|:-------------:|:------:|
+| Coming Soon | Coming Soon | Coming Soon |
 
-### Backend (Render/Heroku)
-```bash
-cd backend
-# Push to GitHub and connect to Render/Heroku
-# Set environment variables in hosting platform
-```
-
-### Smart Contracts
-```bash
-# Deploy to mainnet
-npx hardhat run scripts/deploy.js --network mainnet
-
-# Verify on Etherscan
-npx hardhat verify --network mainnet DEPLOYED_CONTRACT_ADDRESS "CryptoFlow Token" "CFT" "YOUR_ADDRESS"
-```
-
-## 🔧 Configuration
-
-### Supported Networks
-- Ethereum Mainnet
-- Goerli Testnet
-- Sepolia Testnet
-- Polygon Mainnet
-
-### Environment Variables
-See `.env.example` for all required environment variables.
-
-## 🛡️ Security Features
-
-- Address validation before transactions
-- Rate limiting on API endpoints
-- Private key handling best practices
-- Transaction confirmation requirements
-- Pause functionality for emergencies
-
-## 📱 Usage
-
-1. **Connect Wallet**: Click "Connect Wallet" to link your MetaMask
-2. **Switch Networks**: Use the profile page to switch between networks
-3. **Mint Tokens**: Visit the Mint page to create new CFT tokens
-4. **Transfer Tokens**: Send tokens to other Ethereum addresses
-5. **View Dashboard**: Monitor your activity and token metrics
-
-## 🔗 API Endpoints
-
-- `GET /api/health` - Health check
-- `GET /api/token/info` - Token information
-- `GET /api/token/balance/:address` - Get token balance
-- `POST /api/token/mint` - Mint new tokens
-- `POST /api/token/transfer` - Transfer tokens
-- `GET /api/transactions/:address` - Transaction history
+</div>
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests for new functionality
-5. Submit a pull request
+Contributions are welcome! Feel free to submit issues and pull requests.
 
-## 📄 License
+## 👨‍💻 Author
 
-This project is licensed under the MIT License.
+<div align="center">
 
-## ⚠️ Disclaimer
+**Ruchir Ganatra**
 
-This is a demonstration application. Always audit smart contracts before mainnet deployment and never share private keys.
+[![GitHub](https://img.shields.io/badge/GitHub-Ranchiro-181717?style=for-the-badge&logo=github)](https://github.com/Ranchiro)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/ruchir-ganatra)
+
+</div>
+
+---
+
+<div align="center">
+  <sub>⛓️ Built for the decentralized future</sub>
+</div>

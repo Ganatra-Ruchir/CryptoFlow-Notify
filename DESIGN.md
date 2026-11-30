@@ -1,10 +1,10 @@
 # CryptoFlow Wallet Studio
 
 ## Direction
-Purpose: a calm, practical wallet and blockchain-notification workspace, not a crypto exchange or a live market feed. Warm paper (#f5f6f1), deep ink (#172c2b), teal action (#145c4b), amber for demo notices. System sans with monospace for technical metadata; no external font or motion dependency. Keep the existing routes and provider APIs. No sidebar: primary navigation is horizontal with a mobile disclosure menu.
+Purpose: a calm, practical wallet and blockchain-notification workspace, not a crypto exchange or a live market feed. Approved matte black (#0f1012), graphite surfaces (#17191d), off-white primary text (#f5f7fa), yellow accent (#ffd54a), silver borders rgba(167,173,183,.2), and amber demo notices. Metallic effects are restrained and decorative. System sans with monospace for technical metadata; no external font or motion dependency. Keep the existing routes and provider APIs. No sidebar: primary navigation is horizontal with a mobile disclosure menu.
 
 ## Design decisions
-- Home: concise split hero, functional connection-map links, direct navigation to all six work areas. Do not invent adoption or uptime figures.
+- Home: cinematic three-column desktop hero with matte-metal orbital map, selected-area panel, truthful status strip, six workspace tiles, functional connection-map links, direct navigation to all six work areas. Do not invent adoption or uptime figures.
 - Overview: account and network status, provider-reported native balance, clearly marked simulated CFT balance, gas quote and example activity. No unsupported USD valuation.
 - Other routes: shared palette, consistent spacing, focus indicators, clearer form labels and status text. Analytics has deterministic example histories and 7/30/90-day selection; its headline values remain illustrative.
 - Mint, transfer and governance are simulations. Do not suggest that success messages are blockchain confirmations. Gas choices must not submit a form. Never add real transactions or change wallet signing behavior without a separately reviewed implementation.
@@ -23,3 +23,6 @@ Applied relevant V3 playbook guidance: Hallmark (original direction and preserve
 
 ## Immersive homepage extension
 The six existing destinations form an interactive orbital atlas. Node buttons update a descriptive detail panel and a separate link opens the selected existing route. Decorative SVG never represents actual chain traffic. Pointer lighting is mouse-only and disabled for reduced motion; finite entrance, pulse and selection animations replace perpetual motion. Preserve keyboard access, mobile layout, demo disclosures, all routes and wallet handlers. Verify at 320–1440px, including all six node selections, matching destination links and reduced-motion mode, before production release.
+
+## Approved matte-metal edition
+Reference: user-approved generated design mockup. Reproduce its visual hierarchy, elliptical metallic orbit, yellow active states, charcoal cards and six-tile desktop row. Do not reproduce the mockup's invented wallet value, adoption statistics, transaction counts or security claims. Connected values come from the existing wallet provider; all demo labels remain visible. No additional dependencies.

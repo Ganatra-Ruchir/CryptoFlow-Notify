@@ -20,3 +20,6 @@ Purpose: a calm, practical wallet and blockchain-notification workspace, not a c
 
 ## Learning and limitations
 Applied relevant V3 playbook guidance: Hallmark (original direction and preserve controls), Impeccable (surface-specific refinement), UI UX Pro Max (shared tokens, responsive behavior), Ponytail (no added runtime packages), Diagram Design (functional relationship map), Humanizer (plain, accurate copy), REA (source inspection), ECC (separate build, testing, release evidence). Onyx, Scrapling and Last 30 Days are not required to implement this UI. No upstream tools were installed. Existing wallet/backend correctness and real on-chain integration are outside this redesign; mock data must remain disclosed.
+
+## Immersive homepage extension
+The six existing destinations form an interactive orbital atlas. Node buttons update a descriptive detail panel and a separate link opens the selected existing route. Decorative SVG never represents actual chain traffic. Pointer lighting is mouse-only and disabled for reduced motion; finite entrance, pulse and selection animations replace perpetual motion. Preserve keyboard access, mobile layout, demo disclosures, all routes and wallet handlers. Verify at 320–1440px, including all six node selections, matching destination links and reduced-motion mode, before production release.

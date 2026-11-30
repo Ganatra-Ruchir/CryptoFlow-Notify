@@ -1,0 +1,51 @@
+/* Immersive studio: a contained, accessible, interactive atlas; no runtime libraries. */
+.cf-immersive-hero{position:relative;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4vw,64px);padding:clamp(20px,4vw,56px) 0 36px;isolation:isolate}
+.cf-immersive-hero:before{content:"";position:absolute;inset:0 -12px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 65% 36%,#dce8dc88,transparent 65%)}
+.cf-immersive .cf-intro-label{display:flex;letter-spacing:.14em;margin-bottom:24px}
+.cf-label-rule,.cf-index-rule{height:1px;width:32px;background:#9bb4a3}
+.cf-immersive .cf-hero h1{font-size:clamp(42px,5.5vw,83px);line-height:1.02;letter-spacing:-.075em;font-weight:750;margin-bottom:23px}
+.cf-immersive .cf-hero h1 .cf-hero-line{display:block;color:var(--cf-ink);animation:cf-rise .65s cubic-bezier(.2,.75,.25,1) both}
+.cf-immersive .cf-hero h1 .cf-hero-line:nth-child(2){animation-delay:.12s}
+.cf-immersive .cf-hero-line span{color:var(--cf-accent)}
+.cf-immersive .cf-lead{max-width:470px;margin-bottom:25px}
+.cf-immersive .cf-actions{gap:9px}
+.cf-immersive .cf-button{transition:transform .2s,background .2s,box-shadow .2s}
+.cf-hero-index{display:flex;align-items:center;gap:10px;margin-top:36px;color:#50615d;font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.1em}
+.cf-hero-index svg{color:var(--cf-accent)}
+.cf-index-rule{flex:1;max-width:100px;margin-left:5px}
+.cf-atlas{min-width:0;position:relative;isolation:isolate;overflow:hidden;padding:clamp(12px,2vw,23px);border:1px solid #becfc0;border-radius:20px;background:#e8efe6;box-shadow:0 20px 60px -35px #28534366;animation:cf-rise .75s .08s cubic-bezier(.2,.75,.25,1) both}
+.cf-atlas:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at var(--light-x,52%) var(--light-y,44%),#f9fff6 0,transparent 55%)}
+.cf-atlas-top,.cf-atlas-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#476052;font:600 10px/1.5 ui-monospace,monospace;letter-spacing:.07em}
+.cf-atlas-top>span:first-child,.cf-atlas-footer>span:first-child{display:flex;align-items:center;gap:7px;min-width:0;overflow-wrap:anywhere}
+.cf-atlas-top>span:last-child{flex-shrink:0}
+.cf-orbit{position:relative;aspect-ratio:1/1;width:min(100%,465px);margin:0 auto;isolation:isolate}
+.cf-orbit-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cf-orbit-spoke{stroke:#91b19f;stroke-width:1.2;stroke-dasharray:3 5;transition:stroke .2s,stroke-width .2s}
+.cf-orbit-spoke.is-selected{stroke:#195d4a;stroke-width:2.6;stroke-dasharray:7 6;animation:cf-signal .65s linear 1}
+.cf-orbit-pulse{transform-origin:250px 250px;animation:cf-pulse 1.3s .25s ease-out 2;opacity:.15}
+.cf-orbit-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:clamp(51px,15.5%,73px);aspect-ratio:1;min-height:44px;border:1px solid #b5cabb;border-radius:14px;background:#f9fcf7;color:#285947;box-shadow:0 5px 12px #2d594b12;font-size:clamp(8px,1vw,10px);font-weight:650;line-height:1.1;transition:transform .22s,background .22s,color .22s,border .22s,box-shadow .22s}
+.cf-orbit-node.is-selected{background:#145c4b;border-color:#145c4b;color:white;box-shadow:0 0 0 5px #80ac932d,0 8px 20px #195d4a2b}
+.cf-orbit-center-label{position:absolute;top:60%;left:50%;transform:translateX(-50%);font:700 clamp(7px,1vw,10px)/1.3 ui-monospace,monospace;color:#365e4c;letter-spacing:.13em;pointer-events:none}
+.cf-atlas-detail{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;background:#fcfdf9;border:1px solid #c7d5c8;border-radius:12px;min-height:90px}
+.cf-atlas-detail-copy{display:flex;gap:11px;align-items:center;min-width:0}
+.cf-atlas-kicker{display:block;font:600 9px/1.3 ui-monospace,monospace;letter-spacing:.08em;color:var(--cf-muted);margin-bottom:4px}
+.cf-atlas-detail h2{font-size:17px;line-height:1.2;font-weight:700}
+.cf-atlas-detail p{font-size:12px;line-height:1.4;color:var(--cf-muted);margin-top:3px}
+.cf-atlas-open{width:46px;height:46px;display:grid;place-items:center;background:#145c4b;color:white;border-radius:9px;flex-shrink:0;transition:background .2s,transform .2s}
+.cf-atlas-open:hover{background:#103e34;transform:translateY(-2px)}
+.cf-atlas-footer{padding-top:13px;letter-spacing:.035em}
+.cf-atlas-footer>span:last-child{text-align:right;max-width:40%}
+.cf-immersive .cf-tools{padding-top:28px}
+.cf-immersive .cf-tool{transition:background .2s,box-shadow .2s}
+.cf-immersive .cf-tool-top svg{transition:transform .24s}
+.cf-immersive .cf-tool:hover .cf-tool-top svg{transform:translateY(-3px)}
+.cf-immersive .cf-tool:hover{box-shadow:inset 0 3px var(--cf-accent)}
+@keyframes cf-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cf-signal{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
+@keyframes cf-pulse{from{transform:scale(.9);opacity:.45}to{transform:scale(1.45);opacity:0}}
+@media(hover:hover) and (pointer:fine){.cf-orbit-node:hover{transform:translate(-50%,-50%) scale(1.075);border-color:#145c4b;box-shadow:0 8px 20px #28534326}.cf-immersive .cf-primary:hover{transform:translateY(-2px);box-shadow:0 8px 18px #145c4b26}}
+@media(max-width:1000px){.cf-immersive-hero{gap:24px}.cf-immersive .cf-hero h1{font-size:clamp(40px,5.6vw,64px)}.cf-atlas{padding:12px}}
+@media(max-width:760px){.cf-immersive-hero{grid-template-columns:minmax(0,1fr);padding-top:18px;gap:22px}.cf-immersive .cf-hero h1{font-size:clamp(40px,9vw,64px)}.cf-hero-index{display:none}.cf-immersive .cf-intro-label{margin-bottom:14px}.cf-orbit{max-width:420px}.cf-atlas-top,.cf-atlas-footer{font-size:9px}.cf-atlas-detail h2{font-size:16px}}
+@media(max-width:360px){.cf-orbit-node{width:48px;border-radius:10px;gap:2px}.cf-orbit-node svg{width:17px;height:17px}.cf-atlas-detail{padding:9px}.cf-atlas-detail-copy{gap:7px}.cf-atlas-detail-copy .cf-node-icon{width:32px;height:32px}.cf-atlas-footer>span:last-child{max-width:46%}}
+@media(prefers-reduced-motion:reduce){.cf-immersive *,.cf-immersive *::before,.cf-immersive *::after{animation:none!important;transition:none!important}.cf-orbit-node:hover{transform:translate(-50%,-50%)}.cf-atlas-open:hover,.cf-immersive .cf-primary:hover,.cf-immersive .cf-tool:hover svg{transform:none}}
+@media(forced-colors:active){.cf-orbit-node.is-selected{border:3px solid Highlight}.cf-orbit-spoke.is-selected{stroke:Highlight}}

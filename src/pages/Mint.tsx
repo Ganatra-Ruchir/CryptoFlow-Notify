@@ -9,7 +9,7 @@ const Mint: React.FC = () => {
   const { addToast } = useToast();
   const [amount, setAmount] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [selectedGasPrice, setSelectedGasPrice] = useState<number>(0);
+  const [, setSelectedGasPrice] = useState<number>(0);
   const [estimatedGas, setEstimatedGas] = useState('21000');
 
   const handleAmountChange = async (value: string) => {
@@ -29,7 +29,7 @@ const Mint: React.FC = () => {
       return;
     }
 
-    if (!amount || parseFloat(amount) <= 0) {
+    if (!amount || !Number.isFinite(Number(amount)) || Number(amount) <= 0) {
       addToast('Please enter a valid amount', 'error');
       return;
     }
@@ -41,7 +41,7 @@ const Mint: React.FC = () => {
       await new Promise(resolve => setTimeout(resolve, 2000));
       
       // In a real app, this would call the smart contract
-      addToast(`Successfully minted ${amount} CFT tokens!`, 'success');
+      addToast(`Mint simulation complete: ${amount} CFT. No transaction sent.`, 'success');
       await refreshBalance();
       setAmount('');
     } catch (error) {
@@ -68,7 +68,7 @@ const Mint: React.FC = () => {
       {/* Header */}
       <div className="text-center space-y-2">
         <h1 className="text-3xl md:text-4xl font-bold text-white">Mint Tokens</h1>
-        <p className="text-gray-400">Create new CFT tokens and add them to your wallet</p>
+        <p className="text-gray-400">Practice a mint workflow without creating real tokens</p>
       </div>
 
       {/* Mint Form */}
@@ -106,7 +106,7 @@ const Mint: React.FC = () => {
                 <span className="text-white">{amount || '0'} CFT</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-400">Estimated Gas:</span>
+                <span className="text-gray-400">Illustrative gas:</span>
                 <span className="text-white">{estimatedGas} gas</span>
               </div>
             </div>
@@ -125,12 +125,12 @@ const Mint: React.FC = () => {
             {isLoading ? (
               <>
                 <Loader className="h-5 w-5 animate-spin" />
-                <span>Minting...</span>
+                <span>Simulating…</span>
               </>
             ) : (
               <>
                 <Coins className="h-5 w-5" />
-                <span>Mint Tokens</span>
+                <span>Simulate mint</span>
               </>
             )}
           </button>
@@ -141,10 +141,10 @@ const Mint: React.FC = () => {
       <div className="bg-white/5 backdrop-blur-sm border border-purple-500/20 rounded-xl p-6">
         <h3 className="text-lg font-semibold text-white mb-4">About CFT Tokens</h3>
         <div className="space-y-3 text-sm text-gray-300">
-          <p>• CFT (CryptoFlow Token) is an ERC-20 token on the Ethereum blockchain</p>
-          <p>• Minting creates new tokens and adds them directly to your wallet</p>
-          <p>• Each minting operation requires a small gas fee paid in ETH</p>
-          <p>• Tokens can be transferred to other addresses once minted</p>
+          <p>• CFT is the example token used in this workspace</p>
+          <p>• This demo does not mint or add real tokens to your wallet</p>
+          <p>• Displayed gas values are illustrative; the demo charges no fee</p>
+          <p>• Review the sample transaction before running the simulation</p>
         </div>
       </div>
     </div>

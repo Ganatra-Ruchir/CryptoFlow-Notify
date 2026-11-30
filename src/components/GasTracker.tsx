@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Fuel, TrendingUp, TrendingDown, Minus } from 'lucide-react';
+import { Fuel } from 'lucide-react';
 import { useWallet } from '../context/WalletContext';
 
 interface GasPrices {
@@ -15,7 +15,7 @@ interface GasTrackerProps {
 }
 
 const GasTracker: React.FC<GasTrackerProps> = ({ onGasSelect, estimatedGas = '21000' }) => {
-  const { gasPrice, chainId } = useWallet();
+  const { gasPrice, chainId, supportedNetworks } = useWallet();
   const [gasPrices, setGasPrices] = useState<GasPrices>({
     slow: 0,
     standard: 0,
@@ -23,56 +23,33 @@ const GasTracker: React.FC<GasTrackerProps> = ({ onGasSelect, estimatedGas = '21
     instant: 0
   });
   const [selectedSpeed, setSelectedSpeed] = useState<keyof GasPrices>('standard');
-  const [trend, setTrend] = useState<'up' | 'down' | 'stable'>('stable');
+  const nativeSymbol = supportedNetworks.find(item => item.chainId === chainId)?.nativeCurrency.symbol || 'native';
 
   useEffect(() => {
     const currentGas = parseFloat(gasPrice);
     setGasPrices({
-      slow: Math.max(1, currentGas * 0.8),
+      slow: Math.max(0, currentGas * 0.8),
       standard: currentGas,
       fast: currentGas * 1.2,
       instant: currentGas * 1.5
     });
   }, [gasPrice]);
 
-  useEffect(() => {
-    // Simulate gas price trend
-    const interval = setInterval(() => {
-      const random = Math.random();
-      if (random < 0.33) setTrend('up');
-      else if (random < 0.66) setTrend('down');
-      else setTrend('stable');
-    }, 10000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const getTrendIcon = () => {
-    switch (trend) {
-      case 'up':
-        return <TrendingUp className="h-4 w-4 text-red-400" />;
-      case 'down':
-        return <TrendingDown className="h-4 w-4 text-green-400" />;
-      default:
-        return <Minus className="h-4 w-4 text-gray-400" />;
-    }
-  };
-
   const calculateCost = (gasPrice: number) => {
     const gasCost = (gasPrice * parseInt(estimatedGas)) / 1e9; // Convert to ETH
-    return gasCost.toFixed(6);
+    return Number.isFinite(gasCost) ? gasCost.toFixed(6) : '—';
   };
 
   const getSpeedLabel = (speed: keyof GasPrices) => {
     switch (speed) {
       case 'slow':
-        return { label: 'Slow', time: '~5 min', color: 'text-gray-400' };
+        return { label: 'Slow', time: 'Lower quote', color: 'text-gray-400' };
       case 'standard':
-        return { label: 'Standard', time: '~2 min', color: 'text-blue-400' };
+        return { label: 'Standard', time: 'Base quote', color: 'text-blue-400' };
       case 'fast':
-        return { label: 'Fast', time: '~30 sec', color: 'text-orange-400' };
+        return { label: 'Fast', time: 'Higher quote', color: 'text-orange-400' };
       case 'instant':
-        return { label: 'Instant', time: '~15 sec', color: 'text-red-400' };
+        return { label: 'Instant', time: 'Highest quote', color: 'text-red-400' };
     }
   };
 
@@ -86,10 +63,10 @@ const GasTracker: React.FC<GasTrackerProps> = ({ onGasSelect, estimatedGas = '21
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center space-x-2">
           <Fuel className="h-5 w-5 text-purple-400" />
-          <span className="text-white font-medium">Gas Tracker</span>
+          <span className="text-white font-medium">Illustrative gas options</span>
         </div>
         <div className="flex items-center space-x-2">
-          {getTrendIcon()}
+          
           <span className="text-sm text-gray-400">{gasPrice} gwei</span>
         </div>
       </div>
@@ -102,6 +79,8 @@ const GasTracker: React.FC<GasTrackerProps> = ({ onGasSelect, estimatedGas = '21
           return (
             <button
               key={speed}
+              type="button"
+              aria-pressed={isSelected}
               onClick={() => handleSpeedSelect(speed)}
               className={`w-full flex items-center justify-between p-3 rounded-lg transition-colors ${
                 isSelected
@@ -127,7 +106,7 @@ const GasTracker: React.FC<GasTrackerProps> = ({ onGasSelect, estimatedGas = '21
                   {gasPrices[speed].toFixed(1)} gwei
                 </div>
                 <div className="text-xs text-gray-400">
-                  ~{calculateCost(gasPrices[speed])} ETH
+                  ~{calculateCost(gasPrices[speed])} {nativeSymbol}
                 </div>
               </div>
             </button>
@@ -136,7 +115,7 @@ const GasTracker: React.FC<GasTrackerProps> = ({ onGasSelect, estimatedGas = '21
       </div>
 
       <div className="mt-4 p-3 bg-blue-500/10 border border-blue-500/20 rounded-lg">
-        <div className="text-xs text-blue-400 mb-1">Estimated Transaction Cost</div>
+        <div className="text-xs text-blue-400 mb-1">Illustrative fee · no fee charged</div>
         <div className="text-sm text-white">
           {calculateCost(gasPrices[selectedSpeed])} ETH
           <span className="text-gray-400 ml-2">

@@ -4,20 +4,19 @@ import { useWallet } from '../context/WalletContext';
 import { useToast } from '../context/ToastContext';
 
 const Profile: React.FC = () => {
-  const { account, isConnected, balance, tokenBalance, network, switchNetwork, refreshBalance } = useWallet();
+  const { account, isConnected, balance, tokenBalance, network, chainId, supportedNetworks, switchNetwork, refreshBalance } = useWallet();
   const { addToast } = useToast();
   const [isRefreshing, setIsRefreshing] = useState(false);
 
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text);
-    addToast('Address copied to clipboard!', 'success');
+  const currentNetwork = supportedNetworks.find(item => item.chainId === chainId);
+  const copyToClipboard = async (text: string) => {
+    try { await navigator.clipboard.writeText(text); addToast('Address copied to clipboard!', 'success'); }
+    catch { addToast('Unable to copy address. Select and copy it manually.', 'error'); }
   };
 
   const handleRefresh = async () => {
     setIsRefreshing(true);
-    await refreshBalance();
-    addToast('Balances refreshed!', 'info');
-    setIsRefreshing(false);
+    try { await refreshBalance(); addToast('Balance refresh requested.', 'info'); } finally { setIsRefreshing(false); }
   };
 
   const networks = [
@@ -58,7 +57,7 @@ const Profile: React.FC = () => {
           </div>
 
           {/* Wallet Info */}
-          <div className="flex-1 space-y-4">
+          <div className="flex-1 min-w-0 w-full space-y-4">
             <div>
               <div className="text-sm text-gray-400 mb-1">Wallet Address</div>
               <div className="flex items-center space-x-2">
@@ -67,27 +66,29 @@ const Profile: React.FC = () => {
                   onClick={() => copyToClipboard(account!)}
                   className="text-purple-400 hover:text-purple-300 transition-colors"
                   title="Copy wallet address"
+                  aria-label="Copy wallet address"
                 >
                   <Copy className="h-4 w-4" />
                 </button>
-                <a
-                  href={`https://etherscan.io/address/${account}`}
+                {currentNetwork && account && <a
+                  aria-label="View wallet on network explorer"
+                  href={`${currentNetwork.blockExplorer.replace(/\/$/, '')}/address/${account}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-400 hover:text-blue-300 transition-colors"
                 >
                   <ExternalLink className="h-4 w-4" />
-                </a>
+                </a>}
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <div className="text-sm text-gray-400 mb-1">ETH Balance</div>
-                <div className="text-xl font-bold text-white">{balance} ETH</div>
+                <div className="text-sm text-gray-400 mb-1">Native Balance</div>
+                <div className="text-xl font-bold text-white">{balance} {currentNetwork?.nativeCurrency.symbol || 'native'}</div>
               </div>
               <div>
-                <div className="text-sm text-gray-400 mb-1">CFT Balance</div>
+                <div className="text-sm text-gray-400 mb-1">CFT Balance (demo)</div>
                 <div className="text-xl font-bold text-purple-400">{tokenBalance} CFT</div>
               </div>
             </div>
@@ -139,7 +140,7 @@ const Profile: React.FC = () => {
         </div>
       </div>
 
-      {/* Account Activity */}
+      {/* Example account activity */}
       <div className="bg-white/5 backdrop-blur-sm border border-purple-500/20 rounded-xl p-6">
         <h3 className="text-xl font-semibold text-white mb-6">Account Activity</h3>
         

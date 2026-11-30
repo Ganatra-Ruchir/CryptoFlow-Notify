@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Vote, Plus, Clock, CheckCircle, XCircle, Users, TrendingUp } from 'lucide-react';
+import { Vote, Plus, Clock, CheckCircle, XCircle } from 'lucide-react';
 import { useGovernance } from '../context/GovernanceContext';
 import { useWallet } from '../context/WalletContext';
 import { useToast } from '../context/ToastContext';
@@ -20,7 +20,7 @@ const Governance: React.FC = () => {
   const handleVote = async (proposalId: string, support: 'for' | 'against') => {
     try {
       await vote(proposalId, support, userVotingPower);
-      addToast(`Vote cast successfully!`, 'success');
+      addToast(`Demo vote recorded. No on-chain vote was submitted.`, 'success');
     } catch (error) {
       addToast('Failed to cast vote', 'error');
     }
@@ -30,7 +30,7 @@ const Governance: React.FC = () => {
     e.preventDefault();
     try {
       await createProposal(newProposal);
-      addToast('Proposal created successfully!', 'success');
+      addToast('Demo proposal created locally. Nothing was published on-chain.', 'success');
       setShowCreateForm(false);
       setNewProposal({
         title: '',
@@ -97,14 +97,14 @@ const Governance: React.FC = () => {
       {/* Header */}
       <div className="text-center space-y-2">
         <h1 className="text-3xl md:text-4xl font-bold text-white">Governance</h1>
-        <p className="text-gray-400">Participate in protocol governance and vote on proposals</p>
+        <p className="text-gray-400">Explore example proposals and practice voting</p>
       </div>
 
       {/* Voting Power */}
       <div className="bg-gradient-to-r from-purple-600/20 to-blue-600/20 backdrop-blur-sm border border-purple-500/20 rounded-xl p-6">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-xl font-semibold text-white mb-2">Your Voting Power</h3>
+            <h3 className="text-xl font-semibold text-white mb-2">Example voting power</h3>
             <div className="text-3xl font-bold text-purple-400">{userVotingPower} CFT</div>
           </div>
           <div className="text-right">
@@ -125,8 +125,9 @@ const Governance: React.FC = () => {
           <h3 className="text-xl font-semibold text-white mb-4">Create New Proposal</h3>
           <form onSubmit={handleCreateProposal} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Title</label>
+              <label htmlFor="proposal-title" className="block text-sm font-medium text-gray-300 mb-2">Title</label>
               <input
+                id="proposal-title"
                 type="text"
                 value={newProposal.title}
                 onChange={(e) => setNewProposal({ ...newProposal, title: e.target.value })}
@@ -135,8 +136,9 @@ const Governance: React.FC = () => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Description</label>
+              <label htmlFor="proposal-description" className="block text-sm font-medium text-gray-300 mb-2">Description</label>
               <textarea
+                id="proposal-description"
                 value={newProposal.description}
                 onChange={(e) => setNewProposal({ ...newProposal, description: e.target.value })}
                 rows={4}
@@ -146,8 +148,9 @@ const Governance: React.FC = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Category</label>
+                <label htmlFor="proposal-category" className="block text-sm font-medium text-gray-300 mb-2">Category</label>
                 <select
+                  id="proposal-category"
                   value={newProposal.category}
                   onChange={(e) => setNewProposal({ ...newProposal, category: e.target.value as any })}
                   className="w-full px-4 py-3 bg-white/10 border border-purple-500/30 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
@@ -159,8 +162,9 @@ const Governance: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Quorum Required</label>
+                <label htmlFor="proposal-quorum" className="block text-sm font-medium text-gray-300 mb-2">Quorum Required</label>
                 <input
+                  id="proposal-quorum"
                   type="number"
                   value={newProposal.quorum}
                   onChange={(e) => setNewProposal({ ...newProposal, quorum: e.target.value })}

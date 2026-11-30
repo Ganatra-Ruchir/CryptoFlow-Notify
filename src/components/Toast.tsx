@@ -8,7 +8,7 @@ const Toast: React.FC = () => {
   if (toasts.length === 0) return null;
 
   return (
-    <div className="fixed top-4 right-4 z-50 space-y-2">
+    <div className="fixed top-4 right-4 z-50 space-y-2" role="status" aria-live="polite">
       {toasts.map((toast) => (
         <div
           key={toast.id}
@@ -27,6 +27,7 @@ const Toast: React.FC = () => {
           </div>
           <div className="flex-1 text-sm">{toast.message}</div>
           <button
+            aria-label="Dismiss notification"
             onClick={() => removeToast(toast.id)}
             className="flex-shrink-0 ml-3 text-gray-400 hover:text-white transition-colors"
           >

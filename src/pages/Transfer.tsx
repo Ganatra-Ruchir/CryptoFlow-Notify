@@ -10,7 +10,7 @@ const Transfer: React.FC = () => {
   const [recipient, setRecipient] = useState('');
   const [amount, setAmount] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [selectedGasPrice, setSelectedGasPrice] = useState<number>(0);
+  const [, setSelectedGasPrice] = useState<number>(0);
   const [estimatedGas, setEstimatedGas] = useState('21000');
 
   const validateAddress = (address: string): boolean => {
@@ -38,7 +38,7 @@ const Transfer: React.FC = () => {
       return;
     }
 
-    if (!amount || parseFloat(amount) <= 0) {
+    if (!amount || !Number.isFinite(Number(amount)) || Number(amount) <= 0) {
       addToast('Please enter a valid amount', 'error');
       return;
     }
@@ -60,7 +60,7 @@ const Transfer: React.FC = () => {
       await new Promise(resolve => setTimeout(resolve, 3000));
       
       // In a real app, this would call the smart contract
-      addToast(`Successfully transferred ${amount} CFT to ${recipient.slice(0, 10)}...`, 'success');
+      addToast(`Transfer simulation complete: ${amount} CFT. No transaction sent.`, 'success');
       await refreshBalance();
       setRecipient('');
       setAmount('');
@@ -88,13 +88,13 @@ const Transfer: React.FC = () => {
       {/* Header */}
       <div className="text-center space-y-2">
         <h1 className="text-3xl md:text-4xl font-bold text-white">Transfer Tokens</h1>
-        <p className="text-gray-400">Send CFT tokens to another Ethereum address</p>
+        <p className="text-gray-400">Practice transferring CFT to an Ethereum address</p>
       </div>
 
       {/* Balance Display */}
       <div className="bg-gradient-to-r from-purple-600/20 to-blue-600/20 backdrop-blur-sm border border-purple-500/20 rounded-xl p-6">
         <div className="text-center">
-          <div className="text-sm text-gray-400 mb-1">Available Balance</div>
+          <div className="text-sm text-gray-400 mb-1">Example CFT Balance</div>
           <div className="text-3xl font-bold text-purple-400">{tokenBalance} CFT</div>
         </div>
       </div>
@@ -149,7 +149,7 @@ const Transfer: React.FC = () => {
             </div>
             <div className="mt-2 flex justify-between text-sm">
               <span className="text-gray-400">
-                Balance: {tokenBalance} CFT
+                Demo balance: {tokenBalance} CFT
               </span>
               <button
                 type="button"
@@ -178,7 +178,7 @@ const Transfer: React.FC = () => {
                   <span className="text-white">{amount} CFT</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-400">Estimated Gas:</span>
+                  <span className="text-gray-400">Illustrative gas:</span>
                   <span className="text-white">{estimatedGas} gas</span>
                 </div>
               </div>
@@ -198,12 +198,12 @@ const Transfer: React.FC = () => {
             {isLoading ? (
               <>
                 <Loader className="h-5 w-5 animate-spin" />
-                <span>Processing Transfer...</span>
+                <span>Simulating…</span>
               </>
             ) : (
               <>
                 <Send className="h-5 w-5" />
-                <span>Send Tokens</span>
+                <span>Simulate transfer</span>
               </>
             )}
           </button>
@@ -217,7 +217,7 @@ const Transfer: React.FC = () => {
           <p>• Always double-check the recipient address before sending</p>
           <p>• Blockchain transactions are irreversible once confirmed</p>
           <p>• Ensure you have enough ETH for gas fees</p>
-          <p>• Consider sending a small test amount first for large transfers</p>
+          <p>• This demo does not send tokens or charge gas</p>
         </div>
       </div>
     </div>

@@ -39,6 +39,9 @@ const NotificationCenter: React.FC = () => {
   return (
     <div className="relative">
       <button
+        type="button"
+        aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : 'Notifications'}
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         className="relative p-2 text-gray-300 hover:text-white transition-colors"
       >
@@ -58,6 +61,7 @@ const NotificationCenter: React.FC = () => {
               <div className="flex items-center space-x-2">
                 {unreadCount > 0 && (
                   <button
+                    aria-label="Mark all notifications as read"
                     onClick={markAllAsRead}
                     className="text-xs text-purple-400 hover:text-purple-300"
                   >
@@ -65,6 +69,7 @@ const NotificationCenter: React.FC = () => {
                   </button>
                 )}
                 <button
+                  aria-label="Close notifications"
                   onClick={() => setIsOpen(false)}
                   className="text-gray-400 hover:text-white"
                 >
@@ -100,6 +105,7 @@ const NotificationCenter: React.FC = () => {
                           </span>
                           {!notification.read && (
                             <button
+                              aria-label="Mark notification as read"
                               onClick={() => markAsRead(notification.id)}
                               className="text-purple-400 hover:text-purple-300"
                             >

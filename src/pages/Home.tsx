@@ -1,143 +1,99 @@
-import React from 'react';
+import { useState, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Wallet, Shield, Zap, Globe } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Wallet, Coins, Send, Vote, Activity, Shield, Layers, Globe, Fingerprint } from 'lucide-react';
 import { useWallet } from '../context/WalletContext';
+import './immersive.css';
 
-const Home: React.FC = () => {
-  const { isConnected, connectWallet } = useWallet();
+const actions = [
+  { path: '/dashboard', title: 'Overview', desc: 'Wallet balances and activity in one place.', icon: Wallet, number: '01', angle: -115, mode: 'Provider + demo', detail: 'Inspect your connected wallet and clearly labelled sample activity.' },
+  { path: '/mint', title: 'Mint', desc: 'Explore the CFT minting demo.', icon: Coins, number: '02', angle: -45, mode: 'Simulation', detail: 'Review the example amount, recipient and illustrative gas quote.' },
+  { path: '/transfer', title: 'Transfer', desc: 'Practice sending CFT tokens.', icon: Send, number: '03', angle: 7, mode: 'Simulation', detail: 'Practice preparing a transfer without broadcasting tokens.' },
+  { path: '/analytics', title: 'Analytics', desc: 'Explore illustrative token metrics.', icon: Activity, number: '04', angle: 60, mode: 'Sample data', detail: 'Explore 7, 30 and 90-day sample activity, volume and distribution.' },
+  { path: '/governance', title: 'Governance', desc: 'Explore proposals and sample votes.', icon: Vote, number: '05', angle: 130, mode: 'Simulation', detail: 'Review proposals and try the local voting workflow.' },
+  { path: '/profile', title: 'Profile', desc: 'Manage your connection and network.', icon: Shield, number: '06', angle: 190, mode: 'Wallet provider', detail: 'Inspect your wallet address, native balance and network settings.' },
+];
+const positions = actions.map(item => {
+  const a = item.angle * Math.PI / 180;
+  return { x: 300 + Math.cos(a) * 215, y: 212 + Math.sin(a) * 145 };
+});
 
-  const features = [
-    {
-      icon: Wallet,
-      title: 'Wallet Integration',
-      description: 'Seamlessly connect your MetaMask wallet and interact with the blockchain',
-    },
-    {
-      icon: Shield,
-      title: 'Secure Transactions',
-      description: 'All transactions are validated and secured through smart contracts',
-    },
-    {
-      icon: Zap,
-      title: 'Fast & Efficient',
-      description: 'Lightning-fast token transfers and minting with minimal gas fees',
-    },
-    {
-      icon: Globe,
-      title: 'Multi-Network',
-      description: 'Support for multiple Ethereum networks including mainnet and testnets',
-    },
-  ];
+function moveLight(event: PointerEvent<HTMLDivElement>) {
+  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty('--light-x', ((event.clientX-rect.left)/rect.width*100).toFixed(1)+'%');
+  event.currentTarget.style.setProperty('--light-y', ((event.clientY-rect.top)/rect.height*100).toFixed(1)+'%');
+}
 
-  return (
-    <div className="space-y-16">
-      {/* Hero Section */}
-      <section className="text-center space-y-8">
-        <div className="space-y-4">
-          <h1 className="text-6xl md:text-8xl font-extrabold text-white leading-tight tracking-tight">
-            Welcome to{' '}
-            <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent animate-pulse">
-              CryptoFlow
-            </span>
-          </h1>
-          <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed font-light">
-            Your gateway to decentralized finance. Mint, transfer, and manage your crypto assets
-            with ease on the Ethereum blockchain.
-          </p>
+function ToolArt({ index }: { index: number }) {
+  return <svg className="cf-tool-art" viewBox="0 0 180 66" aria-hidden="true" focusable="false">
+    {index===0 && <><path d="M0 54 C16 54 18 38 35 43 S60 57 75 36 S95 39 108 25 S136 30 151 13 L180 6V66H0Z" fill="#ffd54a" opacity=".075"/><path d="M0 54 C16 54 18 38 35 43 S60 57 75 36 S95 39 108 25 S136 30 151 13 L180 6" fill="none" stroke="#ffd54a" strokeWidth="1.2"/></>}
+    {index===1 && <>{[42,32,22].map((y,i)=><path key={y} d={'M90 '+(y-14)+' 135 '+y+' 90 '+(y+14)+' 45 '+y+'Z'} fill={i===2?'#343232':'#18191d'} stroke={i===2?'#ffd54a':'#a7adb7'} strokeOpacity={i===2?'.85':'.3'}/>)}</>}
+    {index===2 && <>{[0,1,2].map(i=><path key={i} d={'M-8 '+(60+i*10)+' Q68 '+(-10+i*10)+' 185 '+(13+i*10)} fill="none" stroke={i===1?'#ffd54a':'#a7adb7'} strokeOpacity={i===1?'.9':'.25'}/>)}<circle cx="118" cy="22" r="3" fill="#ffd54a" className="cf-art-spark"/></>}
+    {index===3 && <>{[13,20,17,32,25,40,35,49].map((h,i)=><rect key={i} x={15+i*20} y={62-h} width="9" height={h} fill={i===7?'#ffd54a':'#a7adb7'} opacity={i===7?'.9':.14+i*.045}/>)}</>}
+    {index===4 && <><ellipse cx="90" cy="49" rx="68" ry="13" fill="none" stroke="#a7adb7" opacity=".25"/><ellipse cx="90" cy="46" rx="42" ry="10" fill="none" stroke="#ffd54a" opacity=".7"/><path d="M75 42V18L90 9l15 9v24l-15 9Z M90 9v42" fill="#252629" stroke="#a7adb7" strokeOpacity=".5"/></>}
+    {index===5 && <><ellipse cx="90" cy="48" rx="62" ry="12" fill="none" stroke="#a7adb7" opacity=".25"/><ellipse cx="90" cy="43" rx="39" ry="8" fill="none" stroke="#ffd54a" opacity=".65"/><circle cx="90" cy="28" r="19" fill="#17191d" stroke="#a7adb7" strokeOpacity=".45"/><circle cx="90" cy="24" r="5" fill="none" stroke="#ffd54a"/><path d="M81 36q9-12 18 0" fill="none" stroke="#ffd54a"/></>}
+  </svg>;
+}
+
+export default function Home() {
+  const { isConnected, connectWallet, network, balance, chainId, supportedNetworks } = useWallet();
+  const [selected, setSelected] = useState(0);
+  const current = actions[selected];
+  const CurrentIcon = current.icon;
+  const symbol = supportedNetworks.find(item=>item.chainId===chainId)?.nativeCurrency.symbol || 'native';
+  return <div className="cf-home cf-immersive">
+    <section className="cf-hero cf-immersive-hero">
+      <div className="cf-hero-copy">
+        <p className="cf-eyebrow cf-intro-label">YOUR ON-CHAIN WORKSPACE <span className="cf-label-rule"/></p>
+        <h1><span className="cf-hero-line">Follow the flow.</span><span className="cf-hero-line">Stay in control.</span></h1>
+        <p className="cf-lead">One space to understand your wallet, explore token activity and navigate governance. Everything starts with your connection.</p>
+        <div className="cf-actions">
+          {isConnected ? <Link className="cf-button cf-primary" to="/dashboard">Open workspace <ArrowUpRight size={18}/></Link> : <button type="button" className="cf-button cf-primary" onClick={connectWallet}><Wallet size={18}/> Connect wallet <ArrowUpRight size={16}/></button>}
+          <Link className="cf-button cf-secondary" to="/analytics">Explore analytics <ArrowRight size={17}/></Link>
         </div>
-
-        <div className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8">
-          {!isConnected ? (
-            <button
-              onClick={connectWallet}
-              className="group relative px-12 py-5 bg-gradient-to-r from-purple-600 via-purple-700 to-blue-600 hover:from-purple-500 hover:via-purple-600 hover:to-blue-500 text-white rounded-2xl font-bold text-xl transition-all duration-300 transform hover:scale-110 hover:shadow-2xl hover:shadow-purple-500/50 active:scale-95 border border-purple-400/30 overflow-hidden"
-            >
-              <span className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-              <span className="relative flex items-center space-x-3">
-                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M17.778 8.222c-4.296-4.296-11.26-4.296-15.556 0A1 1 0 01.808 6.808c5.076-5.077 13.308-5.077 18.384 0a1 1 0 01-1.414 1.414zM14.95 11.05a7 7 0 00-9.9 0 1 1 0 01-1.414-1.414 9 9 0 0112.728 0 1 1 0 01-1.414 1.414zM12.12 13.88a3 3 0 00-4.242 0 1 1 0 01-1.415-1.415 5 5 0 017.072 0 1 1 0 01-1.415 1.415zM9 16a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1z" clipRule="evenodd" />
-                </svg>
-                <span>Connect Wallet to Get Started</span>
-              </span>
-            </button>
-          ) : (
-            <Link
-              to="/dashboard"
-              className="group relative px-12 py-5 bg-gradient-to-r from-purple-600 via-purple-700 to-blue-600 hover:from-purple-500 hover:via-purple-600 hover:to-blue-500 text-white rounded-2xl font-bold text-xl transition-all duration-300 transform hover:scale-110 hover:shadow-2xl hover:shadow-purple-500/50 active:scale-95 border border-purple-400/30 overflow-hidden inline-block"
-            >
-              <span className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-              <span className="relative flex items-center space-x-3">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
-                <span>Go to Dashboard</span>
-              </span>
-            </Link>
-          )}
-          <Link
-            to="/mint"
-            className="group px-10 py-4 border-2 border-purple-400/60 text-purple-300 hover:text-white hover:bg-purple-500/30 hover:border-purple-300 rounded-2xl font-bold text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-purple-500/25 backdrop-blur-sm"
-          >
-            <span className="flex items-center space-x-2">
-              <svg className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-              <span>Explore Features</span>
-            </span>
-          </Link>
+        <p className="cf-micro"><Shield size={15} aria-hidden="true"/> Demo token operations do not broadcast transactions.</p>
+        <div className="cf-hero-index"><Fingerprint size={19} aria-hidden="true"/><span>YOUR CONNECTION.<br/>YOUR DECISIONS.</span><span className="cf-index-rule"/></div>
+      </div>
+      <div className="cf-atlas" onPointerMove={moveLight} onPointerLeave={e=>{e.currentTarget.style.removeProperty('--light-x');e.currentTarget.style.removeProperty('--light-y');}}>
+        <div className="cf-atlas-top"><span><Layers size={15} aria-hidden="true"/> INTERACTIVE WORKSPACE MAP</span><span>01—06</span></div>
+        <div className="cf-orbit" role="group" aria-label="Explore workspace areas">
+          <svg className="cf-orbit-art" viewBox="0 0 600 424" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="cf-core-fill" cx="32%" cy="23%" r="78%"><stop stopColor="#62636a"/><stop offset=".32" stopColor="#24252a"/><stop offset=".73" stopColor="#0c0d0f"/><stop offset=".93" stopColor="#191a1c"/><stop offset="1" stopColor="#55514a"/></radialGradient>
+              <linearGradient id="cf-orbit-ink" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#a7adb7" stopOpacity=".12"/><stop offset=".32" stopColor="#d8dce4" stopOpacity=".62"/><stop offset=".55" stopColor="#a7adb7" stopOpacity=".17"/><stop offset=".85" stopColor="#f2c94c" stopOpacity=".8"/><stop offset="1" stopColor="#a7adb7" stopOpacity=".12"/></linearGradient>
+              <linearGradient id="cf-core-rim" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#c9cbd0"/><stop offset=".35" stopColor="#3b3c40"/><stop offset=".8" stopColor="#f2c94c"/><stop offset="1" stopColor="#292a2d"/></linearGradient>
+              <filter id="cf-core-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+            </defs>
+            <ellipse cx="300" cy="212" rx="265" ry="173" fill="none" stroke="#a7adb7" strokeOpacity=".2" strokeDasharray="1 8"/>
+            <g transform="rotate(-16 300 212)"><ellipse cx="300" cy="212" rx="230" ry="117" fill="none" stroke="url(#cf-orbit-ink)" strokeWidth="1.5"/><ellipse cx="300" cy="212" rx="168" ry="73" fill="none" stroke="url(#cf-orbit-ink)"/><ellipse cx="300" cy="212" rx="110" ry="43" fill="none" stroke="#a7adb7" strokeOpacity=".22" strokeDasharray="2 5"/><circle cx="514" cy="170" r="3" fill="#ffd54a" className="cf-art-spark"/><circle cx="115" cy="280" r="2" fill="#ffd54a" className="cf-art-spark"/><circle cx="399" cy="145" r="2.5" fill="#e9e9ed"/></g>
+            {positions.map((p,i)=><g key={i}><path d={'M300 212 Q'+(p.x+300)/2+' '+(p.y+212)/2+' '+p.x+' '+p.y} className={'cf-orbit-spoke'+(selected===i?' is-selected':'')} fill="none"/><circle cx={p.x} cy={p.y} r="30" fill="none" stroke="#a7adb7" strokeOpacity=".2"/></g>)}
+            <circle className="cf-orbit-pulse" cx="300" cy="212" r="84" fill="none" stroke="#ffd54a" strokeWidth="1.4"/>
+            <circle cx="300" cy="212" r="82" fill="url(#cf-core-fill)" stroke="url(#cf-core-rim)" strokeWidth="1.5"/>
+            <path d="M240 155 A82 82 0 0 1 282 132 M355 272 A82 82 0 0 0 378 237" fill="none" stroke="#ffd54a" strokeWidth="3" filter="url(#cf-core-glow)"/>
+            <path d="M300 175l27 15v30l-27 15-27-15v-30z M273 190l27 15 27-15 M300 205v30 M300 175v30" fill="none" stroke="#ffd54a" strokeWidth="3" strokeLinejoin="round"/>
+            <text x="300" y="258" textAnchor="middle" fill="#f5f7fa" fontSize="15" fontWeight="600">CryptoFlow</text>
+          </svg>
+          {actions.map((item,i)=><button key={item.path} type="button" className={'cf-orbit-node'+(i===selected?' is-selected':'')} style={{left:positions[i].x/6+'%',top:positions[i].y/4.24+'%'}} aria-label={'Explore '+item.title} aria-pressed={i===selected} onClick={()=>setSelected(i)}><item.icon size={23} aria-hidden="true"/><span>{item.title}</span></button>)}
         </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="space-y-16 py-16">
-        <h2 className="text-4xl md:text-5xl font-bold text-center text-white mb-4">
-          Why Choose CryptoFlow?
-        </h2>
-        <div className="w-24 h-1 bg-gradient-to-r from-purple-400 to-blue-400 mx-auto rounded-full"></div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
-          {features.map((feature, index) => (
-            <div
-              key={index}
-              className="group bg-white/5 backdrop-blur-sm border border-purple-500/20 rounded-2xl p-8 text-center hover:bg-white/10 hover:border-purple-400/40 transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:shadow-purple-500/20"
-            >
-              <div className="flex justify-center mb-6">
-                <div className="p-4 bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-2xl group-hover:from-purple-500/30 group-hover:to-blue-500/30 transition-all duration-300">
-                  <feature.icon className="h-12 w-12 text-purple-400 group-hover:text-purple-300 group-hover:scale-110 transition-all duration-300" />
-                </div>
-              </div>
-              <h3 className="text-xl font-bold text-white mb-4 group-hover:text-purple-200 transition-colors duration-300">
-                {feature.title}
-              </h3>
-              <p className="text-gray-300 leading-relaxed group-hover:text-gray-200 transition-colors duration-300">
-                {feature.description}
-              </p>
-            </div>
-          ))}
+        <div className="cf-atlas-footer"><span><span className="cf-dot"/> {isConnected?(network||'Network pending'):'Wallet not connected'}</span><span>SELECT A NODE TO EXPLORE</span></div>
+      </div>
+      <aside className="cf-atlas-detail">
+        <div className="cf-atlas-detail-copy" aria-live="polite"><div className="cf-detail-top"><span className="cf-node-icon"><CurrentIcon size={23} aria-hidden="true"/></span><div><span className="cf-atlas-kicker">AREA {current.number} / 06</span><h2>{current.title}</h2></div><span className="cf-detail-active">Selected</span></div><p>{current.detail}</p>
+          {selected===0 && <div className="cf-detail-balance"><span>Native wallet balance</span><strong>{isConnected?balance:'—'} <small>{isConnected?symbol:''}</small></strong><span>{isConnected?'Provider-reported':'Connect to view balance'}</span></div>}
+          <dl className="cf-detail-facts"><div><dt>Mode</dt><dd>{current.mode}</dd></div><div><dt>Connection</dt><dd>{isConnected?'Connected':'Disconnected'}</dd></div><div><dt>Network</dt><dd>{isConnected?(network||'Unknown'):'—'}</dd></div></dl>
         </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="bg-gradient-to-r from-white/5 via-purple-500/5 to-white/5 backdrop-blur-sm border border-purple-500/20 rounded-3xl p-12 shadow-2xl">
-        <h3 className="text-2xl font-bold text-center text-white mb-8">Platform Statistics</h3>
-        <div className="w-16 h-1 bg-gradient-to-r from-purple-400 to-blue-400 mx-auto rounded-full mb-12"></div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-          <div>
-            <div className="text-5xl font-extrabold text-transparent bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text mb-2">1000+</div>
-            <div className="text-gray-300 text-lg font-medium">Tokens Minted</div>
-          </div>
-          <div>
-            <div className="text-5xl font-extrabold text-transparent bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text mb-2">500+</div>
-            <div className="text-gray-300 text-lg font-medium">Active Users</div>
-          </div>
-          <div>
-            <div className="text-5xl font-extrabold text-transparent bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text mb-2">99.9%</div>
-            <div className="text-gray-300 text-lg font-medium">Uptime</div>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-};
-
-export default Home;
+        <Link className="cf-atlas-open" to={current.path}>Open {current.title}<ArrowUpRight size={19} aria-hidden="true"/></Link>
+      </aside>
+    </section>
+    <section className="cf-status-strip" aria-label="Workspace status">
+      <div><Wallet size={23} aria-hidden="true"/><div><strong>{isConnected?'Connected':'Offline'}</strong><span>Wallet connection</span></div></div>
+      <div><Globe size={23} aria-hidden="true"/><div><strong>{isConnected?(network||'Unknown'):'—'}</strong><span>Current network</span></div></div>
+      <div><Layers size={23} aria-hidden="true"/><div><strong>06</strong><span>Workspace areas</span></div></div>
+      <div><Shield size={23} aria-hidden="true"/><div><strong>Demo</strong><span>Token operations</span></div></div>
+    </section>
+    <section className="cf-tools" aria-labelledby="cf-tools-title">
+      <div className="cf-section-title"><h2 id="cf-tools-title">Your CryptoFlow workspace</h2><span className="cf-section-rule"/><p>Six tools. One workspace.</p></div>
+      <div className="cf-tool-grid">{actions.map((item,i) => <Link key={item.path} to={item.path} className="cf-tool"><div className="cf-tool-top"><item.icon size={22} aria-hidden="true"/><h3>{item.title}</h3><ArrowUpRight className="cf-tool-arrow" size={16} aria-hidden="true"/></div><p>{item.desc}</p><ToolArt index={i}/></Link>)}</div>
+    </section>
+  </div>;
+}

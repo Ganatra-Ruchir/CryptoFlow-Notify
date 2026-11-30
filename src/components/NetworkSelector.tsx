@@ -19,6 +19,9 @@ const NetworkSelector: React.FC = () => {
   return (
     <div className="relative">
       <button
+        type="button"
+        aria-label="Select network"
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center space-x-2 px-3 py-2 bg-white/10 hover:bg-white/20 border border-purple-500/30 rounded-lg transition-colors"
       >
@@ -46,6 +49,8 @@ const NetworkSelector: React.FC = () => {
             {supportedNetworks.map((network) => (
               <button
                 key={network.chainId}
+                type="button"
+                aria-pressed={network.chainId === chainId}
                 onClick={() => {
                   switchNetwork(network.chainId);
                   setIsOpen(false);

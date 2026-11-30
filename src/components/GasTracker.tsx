@@ -36,7 +36,7 @@ const GasTracker: React.FC<GasTrackerProps> = ({ onGasSelect, estimatedGas = '21
   }, [gasPrice]);
 
   const calculateCost = (gasPrice: number) => {
-    const gasCost = (gasPrice * parseInt(estimatedGas)) / 1e9; // Convert to ETH
+    const gasCost = (gasPrice * parseInt(estimatedGas)) / 1e9; // Convert gwei to native currency units
     return Number.isFinite(gasCost) ? gasCost.toFixed(6) : '—';
   };
 
@@ -49,7 +49,7 @@ const GasTracker: React.FC<GasTrackerProps> = ({ onGasSelect, estimatedGas = '21
       case 'fast':
         return { label: 'Fast', time: 'Higher quote', color: 'text-orange-400' };
       case 'instant':
-        return { label: 'Instant', time: 'Highest quote', color: 'text-red-400' };
+        return { label: 'Priority', time: 'Highest quote', color: 'text-red-400' };
     }
   };
 
@@ -117,7 +117,7 @@ const GasTracker: React.FC<GasTrackerProps> = ({ onGasSelect, estimatedGas = '21
       <div className="mt-4 p-3 bg-blue-500/10 border border-blue-500/20 rounded-lg">
         <div className="text-xs text-blue-400 mb-1">Illustrative fee · no fee charged</div>
         <div className="text-sm text-white">
-          {calculateCost(gasPrices[selectedSpeed])} ETH
+          {calculateCost(gasPrices[selectedSpeed])} {nativeSymbol}
           <span className="text-gray-400 ml-2">
             (Gas: {estimatedGas} × {gasPrices[selectedSpeed].toFixed(1)} gwei)
           </span>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line } from 'recharts';
 import { TrendingUp, Users, Coins, Activity, DollarSign, Zap } from 'lucide-react';
 
@@ -16,19 +16,11 @@ interface AnalyticsData {
 }
 
 const Analytics: React.FC = () => {
-  const [analyticsData, setAnalyticsData] = useState<AnalyticsData | null>(null);
   const [timeframe, setTimeframe] = useState<'7d' | '30d' | '90d'>('30d');
-  const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    loadAnalyticsData();
-  }, [timeframe]);
 
-  const loadAnalyticsData = async () => {
-    setIsLoading(true);
-    
-    // Mock data - in real app, fetch from The Graph or custom analytics API
-    const mockData: AnalyticsData = {
+  const dayCount = Number.parseInt(timeframe, 10);
+  const analyticsData: AnalyticsData = {
       totalSupply: '1,000,000',
       totalHolders: 1234,
       totalTransactions: 5678,
@@ -37,16 +29,16 @@ const Analytics: React.FC = () => {
       priceChange: 5.67,
       burnRate: 2.3,
       distributionData: [
-        { name: 'Treasury', value: 30, color: '#8B5CF6' },
-        { name: 'Community', value: 40, color: '#06B6D4' },
-        { name: 'Team', value: 15, color: '#10B981' },
-        { name: 'Liquidity', value: 10, color: '#F59E0B' },
-        { name: 'Burned', value: 5, color: '#EF4444' }
+        { name: 'Treasury', value: 30, color: '#145C4B' },
+        { name: 'Community', value: 40, color: '#357A9B' },
+        { name: 'Team', value: 15, color: '#85A58D' },
+        { name: 'Liquidity', value: 10, color: '#C28B4C' },
+        { name: 'Burned', value: 5, color: '#A3585F' }
       ],
-      transactionHistory: Array.from({ length: 30 }, (_, i) => ({
-        date: new Date(Date.now() - (29 - i) * 24 * 60 * 60 * 1000).toLocaleDateString(),
-        transactions: Math.floor(Math.random() * 100) + 50,
-        volume: Math.floor(Math.random() * 10000) + 5000
+      transactionHistory: Array.from({ length: dayCount }, (_, i) => ({
+        date: new Date(Date.now() - (dayCount - 1 - i) * 24 * 60 * 60 * 1000).toLocaleDateString(),
+        transactions: 50 + ((90 - dayCount + i) * 37 % 100),
+        volume: 5000 + ((90 - dayCount + i) * 7919 % 10000)
       })),
       topHolders: [
         { address: '0x1234...5678', balance: '50,000', percentage: 5.0 },
@@ -57,24 +49,7 @@ const Analytics: React.FC = () => {
       ]
     };
 
-    setTimeout(() => {
-      setAnalyticsData(mockData);
-      setIsLoading(false);
-    }, 1000);
-  };
 
-  if (isLoading || !analyticsData) {
-    return (
-      <div className="flex items-center justify-center min-h-96">
-        <div className="text-center space-y-4">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-400 mx-auto"></div>
-          <p className="text-gray-400">Loading analytics data...</p>
-        </div>
-      </div>
-    );
-  }
-
-  const COLORS = ['#8B5CF6', '#06B6D4', '#10B981', '#F59E0B', '#EF4444'];
 
   return (
     <div className="space-y-8">
@@ -82,12 +57,14 @@ const Analytics: React.FC = () => {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl md:text-4xl font-bold text-white">Analytics Dashboard</h1>
-          <p className="text-gray-400">Comprehensive token metrics and insights</p>
+          <p className="text-gray-400">Sample token metrics · date filters affect the history charts only</p>
         </div>
         <div className="flex space-x-2">
           {(['7d', '30d', '90d'] as const).map((period) => (
             <button
               key={period}
+              type="button"
+              aria-pressed={timeframe === period}
               onClick={() => setTimeframe(period)}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                 timeframe === period
@@ -105,7 +82,7 @@ const Analytics: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <div className="bg-white/5 backdrop-blur-sm border border-purple-500/20 rounded-xl p-6">
           <div className="flex items-center justify-between mb-2">
-            <div className="text-sm text-gray-400">Market Cap</div>
+            <div className="text-sm text-gray-400">Market Cap (demo)</div>
             <DollarSign className="h-5 w-5 text-green-400" />
           </div>
           <div className="text-2xl font-bold text-white">{analyticsData.marketCap}</div>
@@ -144,28 +121,29 @@ const Analytics: React.FC = () => {
 
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Transaction History */}
+        {/* Illustrative transaction history */}
         <div className="bg-white/5 backdrop-blur-sm border border-purple-500/20 rounded-xl p-6">
           <h3 className="text-xl font-semibold text-white mb-6">Transaction History</h3>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={analyticsData.transactionHistory}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-              <XAxis dataKey="date" stroke="#9CA3AF" fontSize={12} />
-              <YAxis stroke="#9CA3AF" fontSize={12} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#D6DFD7" />
+              <XAxis dataKey="date" stroke="#50615D" fontSize={12} />
+              <YAxis stroke="#50615D" fontSize={12} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#1F2937',
-                  border: '1px solid #374151',
+                  backgroundColor: '#FFFFFF',
+                  border: '1px solid #D6DFD7',
                   borderRadius: '8px',
-                  color: '#F3F4F6'
+                  color: '#172C2B'
                 }}
               />
               <Line
                 type="monotone"
                 dataKey="transactions"
-                stroke="#8B5CF6"
+                isAnimationActive={false}
+                stroke="#145C4B"
                 strokeWidth={2}
-                dot={{ fill: '#8B5CF6', strokeWidth: 2, r: 4 }}
+                dot={{ fill: '#145C4B', strokeWidth: 2, r: 4 }}
               />
             </LineChart>
           </ResponsiveContainer>
@@ -180,10 +158,11 @@ const Analytics: React.FC = () => {
                 data={analyticsData.distributionData}
                 cx="50%"
                 cy="50%"
-                innerRadius={60}
-                outerRadius={120}
+                innerRadius="42%"
+                outerRadius="76%"
                 paddingAngle={5}
                 dataKey="value"
+                isAnimationActive={false}
               >
                 {analyticsData.distributionData.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={entry.color} />
@@ -191,10 +170,10 @@ const Analytics: React.FC = () => {
               </Pie>
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#1F2937',
-                  border: '1px solid #374151',
+                  backgroundColor: '#FFFFFF',
+                  border: '1px solid #D6DFD7',
                   borderRadius: '8px',
-                  color: '#F3F4F6'
+                  color: '#172C2B'
                 }}
               />
             </PieChart>
@@ -215,21 +194,21 @@ const Analytics: React.FC = () => {
 
       {/* Volume Chart */}
       <div className="bg-white/5 backdrop-blur-sm border border-purple-500/20 rounded-xl p-6">
-        <h3 className="text-xl font-semibold text-white mb-6">Trading Volume</h3>
-        <ResponsiveContainer width="100%" height={400}>
+        <h3 className="text-xl font-semibold text-white mb-6">Illustrative trading volume</h3>
+        <ResponsiveContainer width="100%" height={320}>
           <BarChart data={analyticsData.transactionHistory}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-            <XAxis dataKey="date" stroke="#9CA3AF" fontSize={12} />
-            <YAxis stroke="#9CA3AF" fontSize={12} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#D6DFD7" />
+            <XAxis dataKey="date" stroke="#50615D" fontSize={12} />
+            <YAxis stroke="#50615D" fontSize={12} />
             <Tooltip
               contentStyle={{
-                backgroundColor: '#1F2937',
-                border: '1px solid #374151',
+                backgroundColor: '#FFFFFF',
+                border: '1px solid #D6DFD7',
                 borderRadius: '8px',
-                color: '#F3F4F6'
+                color: '#172C2B'
               }}
             />
-            <Bar dataKey="volume" fill="#06B6D4" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="volume" isAnimationActive={false} fill="#357A9B" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>

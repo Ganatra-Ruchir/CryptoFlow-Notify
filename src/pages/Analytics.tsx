@@ -29,11 +29,11 @@ const Analytics: React.FC = () => {
       priceChange: 5.67,
       burnRate: 2.3,
       distributionData: [
-        { name: 'Treasury', value: 30, color: '#145C4B' },
-        { name: 'Community', value: 40, color: '#357A9B' },
-        { name: 'Team', value: 15, color: '#85A58D' },
-        { name: 'Liquidity', value: 10, color: '#C28B4C' },
-        { name: 'Burned', value: 5, color: '#A3585F' }
+        { name: 'Treasury', value: 30, color: '#FFD54A' },
+        { name: 'Community', value: 40, color: '#A7ADB7' },
+        { name: 'Team', value: 15, color: '#777C86' },
+        { name: 'Liquidity', value: 10, color: '#D6B15E' },
+        { name: 'Burned', value: 5, color: '#A46978' }
       ],
       transactionHistory: Array.from({ length: dayCount }, (_, i) => ({
         date: new Date(Date.now() - (dayCount - 1 - i) * 24 * 60 * 60 * 1000).toLocaleDateString(),
@@ -126,24 +126,24 @@ const Analytics: React.FC = () => {
           <h3 className="text-xl font-semibold text-white mb-6">Transaction History</h3>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={analyticsData.transactionHistory}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#D6DFD7" />
-              <XAxis dataKey="date" stroke="#50615D" fontSize={12} />
-              <YAxis stroke="#50615D" fontSize={12} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#36383D" />
+              <XAxis dataKey="date" stroke="#A7ADB7" fontSize={12} />
+              <YAxis stroke="#A7ADB7" fontSize={12} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #D6DFD7',
+                  backgroundColor: '#17191D',
+                  border: '1px solid #36383D',
                   borderRadius: '8px',
-                  color: '#172C2B'
+                  color: '#F5F7FA'
                 }}
               />
               <Line
                 type="monotone"
                 dataKey="transactions"
                 isAnimationActive={false}
-                stroke="#145C4B"
+                stroke="#FFD54A"
                 strokeWidth={2}
-                dot={{ fill: '#145C4B', strokeWidth: 2, r: 4 }}
+                dot={{ fill: '#FFD54A', strokeWidth: 2, r: 4 }}
               />
             </LineChart>
           </ResponsiveContainer>
@@ -170,10 +170,10 @@ const Analytics: React.FC = () => {
               </Pie>
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #D6DFD7',
+                  backgroundColor: '#17191D',
+                  border: '1px solid #36383D',
                   borderRadius: '8px',
-                  color: '#172C2B'
+                  color: '#F5F7FA'
                 }}
               />
             </PieChart>
@@ -197,18 +197,18 @@ const Analytics: React.FC = () => {
         <h3 className="text-xl font-semibold text-white mb-6">Illustrative trading volume</h3>
         <ResponsiveContainer width="100%" height={320}>
           <BarChart data={analyticsData.transactionHistory}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#D6DFD7" />
-            <XAxis dataKey="date" stroke="#50615D" fontSize={12} />
-            <YAxis stroke="#50615D" fontSize={12} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#36383D" />
+            <XAxis dataKey="date" stroke="#A7ADB7" fontSize={12} />
+            <YAxis stroke="#A7ADB7" fontSize={12} />
             <Tooltip
               contentStyle={{
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #D6DFD7',
+                backgroundColor: '#17191D',
+                border: '1px solid #36383D',
                 borderRadius: '8px',
-                color: '#172C2B'
+                color: '#F5F7FA'
               }}
             />
-            <Bar dataKey="volume" isAnimationActive={false} fill="#357A9B" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="volume" isAnimationActive={false} fill="#A7ADB7" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>
